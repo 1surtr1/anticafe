@@ -1,4 +1,5 @@
 *.class
+build/
 .DS_Store
 .idea/
 .vscode/
