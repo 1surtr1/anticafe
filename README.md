@@ -12,27 +12,27 @@
 
 ## Запуск готового приложения
 
-Требуется **Java 16 или новее**.
+Требуется Java 16 или новее.
 
     java -jar Anticafe.jar
 
-Исполняемый JAR содержит манифест MANIFEST.MF с точкой входа Main-Class: Anticafe.
+Исполняемый JAR содержит манифест src/MANIFEST.MF с точкой входа Main-Class: Anticafe.
 
 ## Пересборка из исходного кода
 
-Требуется JDK 16 или новее. Из корня проекта выполните:
+Требуется JDK 16 или новее. Команды выполняются из корневого каталога репозитория:
 
     mkdir -p build/classes
-    javac --release 16 -encoding UTF-8 -d build/classes Anticafe.java
-    jar --create --file Anticafe.jar --manifest MANIFEST.MF -C build/classes .
+    javac --release 16 -encoding UTF-8 -d build/classes src/Anticafe.java
+    jar --create --file Anticafe.jar --manifest src/MANIFEST.MF -C build/classes .
 
-Параметр --release 16 задаёт совместимость байткода и стандартной библиотеки Java 16.
+Параметр --release 16 задаёт целевую версию Java 16 для байткода и стандартной библиотеки.
 
 ## Структура проекта
 
-- Anticafe.java — исходный код приложения;
+- src/Anticafe.java — исходный код приложения;
+- src/MANIFEST.MF — манифест с точкой входа;
 - Anticafe.jar — готовый исполняемый файл;
-- MANIFEST.MF — манифест с точкой входа;
-- README.md — описание и инструкции.
+- docs/Отчет_КР_Антикафе_для_сдачи.docx — пояснительная записка.
 
 Архив посещений хранится в оперативной памяти и сбрасывается после закрытия приложения.
